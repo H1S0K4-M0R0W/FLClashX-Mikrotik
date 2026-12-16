@@ -1,6 +1,6 @@
-# FlClashX Router · FCX4
+# FlClashX Router · FCX
 
-**Версия `0.1.0-fcx4` · Linux AMD64 и ARM64 · Mihomo v1.19.35 · GPL-3.0-only**
+**Версия `0.1.0-fcx` · Linux AMD64 и ARM64 · Mihomo v1.19.35 · MIT License**
 
 FlClashX Router управляет профилями и отдельным процессом Mihomo через веб-панель. Проект написан на Go, интерфейс встроен в исполняемый файл. Это самостоятельная серверная реализация с частичной совместимостью с FlClashX. [Разбор исходников и границы совместимости](docs/UPSTREAM_ANALYSIS.md).
 
@@ -12,7 +12,7 @@ FlClashX Router управляет профилями и отдельным пр
 |---|---|---|
 | Прозрачный IPv4-шлюз для MikroTik или Linux | `make gateway` | `flclashx-router-gateway-arm64.tar`, `flclashx-router-gateway-amd64.tar` |
 | HTTP/SOCKS5-прокси и DNS на Linux | `make release` | `flclashx-router-linux-arm64.tar`, `flclashx-router-linux-amd64.tar`, исходники |
-| Оба варианта, исходники, SBOM и проверка хешей | `make fcx4` | Все перечисленные файлы и две ведомости SHA-256 |
+| Оба варианта, исходники, SBOM и проверка хешей | `make fcx` | Все перечисленные файлы и две ведомости SHA-256 |
 
 **Для MikroTik ARM64 с TPROXY нужен `flclashx-router-gateway-arm64.tar`.** Архив исходников GitHub не является контейнером. Перед выбором архитектуры проверьте `/system/resource/print`. ARM32 и MIPS в эту сборку не входят.
 
@@ -68,7 +68,7 @@ MIHOMO_BIN="$PWD/.cache/mihomo" make test
 Для полной сборки выполните одну команду. Если нужен только шлюз, можно сразу использовать `make gateway`.
 
 ```bash
-make fcx4
+make fcx
 ```
 
 Сборка сначала получает официальные бинарные файлы ядра [Mihomo v1.19.35](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35) и сверяет их с [зафиксированными SHA-256](scripts/core.sha256). Для Gateway дополнительно нужны пакеты Alpine 3.23. Загрузки сохраняются в `.cache/`. Потребуется доступ к GitHub Releases, Docker Hub и зеркалу Alpine. Сценарий не публикует образы.
@@ -104,7 +104,7 @@ docker run -d --name fcx --restart unless-stopped --cap-drop ALL \
   -v fcx-data:/data -p 127.0.0.1:8080:8080 \
   -p 127.0.0.1:7890:7890 -p 127.0.0.1:7890:7890/udp \
   -p 127.0.0.1:1053:1053 -p 127.0.0.1:1053:1053/udp \
-  flclashx-router:0.1.0-fcx4-amd64
+  flclashx-router:0.1.0-fcx-amd64
 umask 077
 docker cp fcx:/data/setup-token ./setup-token
 chmod 600 ./setup-token
