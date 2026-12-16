@@ -1,0 +1,9 @@
+**
+!*.go
+!go.mod
+!go.sum
+!web/**
+!vendor/**
+!scripts/core.sha256
+!.cache/*.gz
+!.cache/net-*.tar

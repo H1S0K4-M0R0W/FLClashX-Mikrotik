@@ -1,0 +1,22 @@
+services:
+  router:
+    build: .
+    image: flclashx-router:local
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    env_file:
+      - path: .env.example
+      - path: .env
+        required: false
+    volumes:
+      - data:/data
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:7890:7890"
+      - "127.0.0.1:7890:7890/udp"
+      - "127.0.0.1:1053:1053"
+      - "127.0.0.1:1053:1053/udp"
+volumes:
+  data:

@@ -1,0 +1,32 @@
+name: Linux checks and local artifacts
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-go@v5.5.0
+        with:
+          go-version: '1.26.4'
+      - name: Lint and module integrity
+        run: |
+          go mod verify
+          make lint
+          node --check web/app.js
+          node tests/web.cjs
+      - name: Backend and safety tests
+        run: |
+          sh scripts/build.sh
+          gzip -dc .cache/amd64.gz > "$RUNNER_TEMP/mihomo"
+          chmod +x "$RUNNER_TEMP/mihomo"
+          MIHOMO_BIN="$RUNNER_TEMP/mihomo" make test
+      - name: Buildx AMD64 and ARM64, SBOM, checksums
+        run: make fcx4
+      - name: Browser and Docker
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+          NODE=node NODE_PATH="$PWD/node_modules" python3 tests/docker.py
+          sh tests/offline.sh

@@ -1,0 +1,8 @@
+mode: rule
+proxy-groups:
+  - name: Route
+    type: select
+    proxies: [DIRECT, REJECT]
+    groupDescription: Local acceptance
+rules:
+  - MATCH,Route
